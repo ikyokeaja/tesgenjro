@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOAL PSIKOTEST PT GENJIRO IND</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#1d4ed8',
+                            600: '#1e40af',
+                            700: '#1e3a8a',
+                            800: '#172554',
+                            900: '#0f172a',
+                        },
+                        brandOrange: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col font-sans antialiased">
+
+    <!-- Header -->
+    <header class="bg-brandBlue-700 text-white shadow-lg sticky top-0 z-50 border-b-4 border-brandOrange-500">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-brandOrange-500 rounded-lg flex items-center justify-center font-extrabold text-xl shadow-md">
+                    GI
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg leading-tight tracking-wide">SOAL PSIKOTEST</h1>
+                    <p class="text-xs text-blue-200 font-medium tracking-wider">PT GENJIRO IND</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <button id="admin-open-btn" onclick="openAdminModal()" class="flex items-center space-x-1.5 bg-brandBlue-800 hover:bg-brandBlue-900 px-3 py-2 rounded-xl border border-brandBlue-500/50 text-xs sm:text-sm font-semibold text-blue-100 transition shadow">
+                    <svg class="w-4 h-4 text-brandOrange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    <span>Panel Admin</span>
+                </button>
+                <div id="timer-container" class="hidden flex items-center space-x-2 bg-brandBlue-800 px-4 py-2 rounded-xl border border-brandBlue-500/50 shadow-inner">
+                    <svg class="w-5 h-5 text-brandOrange-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span id="timer-display" class="font-mono font-bold text-lg text-brandOrange-400 tracking-wider">30:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- Start Screen -->
+        <section id="start-screen" class="bg-white rounded-2xl shadow-xl overflow-hidden border border-blue-100 max-w-2xl mx-auto mt-4">
+            <div class="bg-gradient-to-r from-brandBlue-700 to-brandBlue-600 p-6 sm:p-8 text-center text-white relative overflow-hidden">
+                <div class="absolute -right-8 -top-8 w-32 h-32 bg-brandOrange-500/20 rounded-full blur-xl"></div>
+                <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-blue-400/20 rounded-full blur-xl"></div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold mb-2">SOAL PSIKOTEST PT GENJIRO IND</h2>
+                <p class="text-blue-100 text-sm sm:text-base">Tes Kemampuan Verbal, Numerik & Logika Penalaran</p>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <div class="text-2xl font-extrabold text-brandBlue-700">30</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase mt-1">Total Soal</div>
+                    </div>
+                    <div class="bg-orange-50 p-4 rounded-xl border border-orange-100">
+                        <div class="text-2xl font-extrabold text-brandOrange-600">30 Menit</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase mt-1">Durasi Waktu</div>
+                    </div>
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <div class="text-2xl font-extrabold text-brandBlue-700">3 Bagian</div>
+                        <div class="text-xs font-semibold text-slate-600 uppercase mt-1">Verbal • Numerik • Logika</div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-brandOrange-500 text-sm text-slate-600 space-y-1.5">
+                    <p class="font-bold text-slate-800">Petunjuk Pengerjaan:</p>
+                    <ul class="list-disc list-inside space-y-1">
+                        <li>Waktu pengerjaan adalah <strong>30 menit</strong> dan akan berjalan otomatis saat Anda menekan tombol mulai.</li>
+                        <li>Pilih salah satu jawaban yang paling tepat untuk setiap soal.</li>
+                        <li>Anda dapat berpindah antar nomor soal secara bebas sebelum waktu habis.</li>
+                        <li>Ujian ini tidak dilengkapi petunjuk (*hint*) pada setiap soal.</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <label for="participant-name" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap Peserta</label>
+                    <input type="text" id="participant-name" placeholder="Masukkan nama lengkap Anda..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-brandBlue-500 focus:border-brandBlue-500 transition">
+                    <p id="name-error" class="hidden text-red-500 text-xs mt-1.5 font-medium">Silakan masukkan nama lengkap terlebih dahulu.</p>
+                </div>
+
+                <button onclick="startQuiz()" class="w-full bg-brandOrange-500 hover:bg-brandOrange-600 text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-xl transition transform active:scale-[0.98] text-lg flex items-center justify-center space-x-2">
+                    <span>Mulai Psikotes Sekarang</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Quiz Screen -->
+        <section id="quiz-screen" class="hidden max-w-3xl mx-auto">
+            <!-- Question Card -->
+            <div class="space-y-4">
+                <div class="bg-white rounded-2xl shadow-md border border-blue-100 overflow-hidden">
+                    <!-- Category & Progress -->
+                    <div class="bg-brandBlue-50 px-5 py-3 border-b border-blue-100 flex justify-between items-center">
+                        <span id="question-category" class="text-xs font-bold uppercase tracking-wider text-brandBlue-700 bg-blue-100 px-3 py-1 rounded-full">Bagian 1</span>
+                        <span id="question-counter" class="text-sm font-bold text-slate-600">Soal 1 / 30</span>
+                    </div>
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-200 h-1.5">
+                        <div id="progress-bar" class="bg-brandOrange-500 h-1.5 transition-all duration-300" style="width: 3.33%"></div>
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="p-6 sm:p-8">
+                        <div class="flex items-start space-x-3 mb-6">
+                            <span id="question-number" class="flex-shrink-0 w-8 h-8 rounded-lg bg-brandBlue-700 text-white font-bold flex items-center justify-center text-sm shadow">1</span>
+                            <h3 id="question-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed">Pertanyaan</h3>
+                        </div>
+
+                        <!-- Options -->
+                        <div id="options-container" class="space-y-3"></div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex justify-between items-center">
+                        <button id="prev-btn" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl font-semibold text-brandBlue-700 bg-blue-100 hover:bg-blue-200 transition disabled:opacity-40 disabled:cursor-not-allowed flex items-center space-x-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                            <span>Sebelumnya</span>
+                        </button>
+                        <button id="next-btn" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl font-semibold text-white bg-brandBlue-700 hover:bg-brandBlue-800 transition flex items-center space-x-1 shadow">
+                            <span>Selanjutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                        </button>
+                        <button id="finish-btn" onclick="openConfirmModal()" class="hidden px-6 py-2.5 rounded-xl font-bold text-white bg-brandOrange-500 hover:bg-brandOrange-600 transition shadow-md flex items-center space-x-1">
+                            <span>Selesai Ujian</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Result Screen -->
+        <section id="result-screen" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-blue-100">
+                <div class="bg-gradient-to-r from-brandBlue-700 to-brandBlue-600 p-6 sm:p-8 text-center text-white">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">HASIL PSIKOTEST</h2>
+                    <p class="text-blue-200 font-medium">PT GENJIRO IND</p>
+                    <p id="result-participant-name" class="text-white font-bold mt-2 text-lg bg-white/10 inline-block px-4 py-1 rounded-full"></p>
+                    <div class="mt-6 inline-flex flex-col items-center justify-center w-36 h-36 rounded-full bg-white/10 border-4 border-brandOrange-500 shadow-lg">
+                        <span id="score-percentage" class="text-4xl font-extrabold text-brandOrange-400">0%</span>
+                        <span class="text-xs uppercase tracking-wider font-semibold text-blue-100 mt-1">Skor Akhir</span>
+                    </div>
+                    <p id="save-status-badge" class="mt-4 text-xs font-semibold text-blue-100 bg-white/10 inline-block px-3 py-1 rounded-full">Menyimpan hasil otomatis...</p>
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center mb-6">
+                        <div class="bg-green-50 p-4 rounded-xl border border-green-200">
+                            <div id="correct-count" class="text-2xl font-extrabold text-green-700">0</div>
+                            <div class="text-xs font-semibold text-green-800 uppercase mt-1">Jawaban Benar</div>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-xl border border-red-200">
+                            <div id="wrong-count" class="text-2xl font-extrabold text-red-700">0</div>
+                            <div class="text-xs font-semibold text-red-800 uppercase mt-1">Jawaban Salah / Kosong</div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-xl border border-blue-200">
+                            <div id="time-used" class="text-2xl font-extrabold text-brandBlue-700">00:00</div>
+                            <div class="text-xs font-semibold text-brandBlue-800 uppercase mt-1">Waktu Pengerjaan</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="openAdminModal()" class="px-6 py-3 rounded-xl font-bold text-white bg-brandBlue-700 hover:bg-brandBlue-800 transition shadow-md flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <span>Lihat Rekap Admin</span>
+                        </button>
+                        <button onclick="copyResult()" class="px-6 py-3 rounded-xl font-bold text-brandBlue-700 bg-blue-100 hover:bg-blue-200 transition shadow-sm flex items-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            <span id="copy-btn-text">Salin Laporan Hasil</span>
+                        </button>
+                        <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl font-bold text-white bg-brandOrange-500 hover:bg-brandOrange-600 transition shadow-md">
+                            Ulangi Ujian
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review Section -->
+            <div class="bg-white rounded-2xl shadow-md border border-blue-100 p-6 sm:p-8">
+                <h3 class="text-xl font-bold text-brandBlue-700 mb-4 pb-2 border-b-2 border-brandOrange-500 inline-block">
+                    Ulasan Jawaban
+                </h3>
+                <div id="review-container" class="space-y-4 mt-2"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom Confirm Modal -->
+    <div id="confirm-modal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border-t-4 border-brandOrange-500">
+            <h3 class="text-xl font-bold text-brandBlue-700 mb-2">Selesaikan Ujian?</h3>
+            <p id="confirm-message" class="text-slate-600 text-sm mb-6">Apakah Anda yakin ingin mengumpulkan jawaban sekarang?</p>
+            <div class="flex justify-end space-x-3">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+                    Kembali
+                </button>
+                <button onclick="finishQuiz()" class="px-5 py-2 rounded-xl font-bold text-white bg-brandOrange-500 hover:bg-brandOrange-600 transition shadow">
+                    Ya, Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel Modal -->
+    <div id="admin-modal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-4xl w-full max-h-[90vh] flex flex-col overflow-hidden border-t-4 border-brandBlue-700">
+            <div class="bg-brandBlue-700 text-white px-6 py-4 flex justify-between items-center">
+                <div>
+                    <h3 class="text-lg font-bold">Panel Admin • Rekap Hasil Psikotest</h3>
+                    <p id="admin-status-text" class="text-xs text-blue-200">Menghubungkan ke server...</p>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="window.refreshAdminResults()" class="px-3 py-1.5 rounded-lg bg-brandOrange-500 hover:bg-brandOrange-600 text-xs font-bold transition shadow">
+                        Refresh
+                    </button>
+                    <button onclick="closeAdminModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold transition">✕</button>
+                </div>
+            </div>
+            <div class="p-6 overflow-y-auto flex-grow bg-slate-50 space-y-4">
+                <div id="admin-loading" class="text-center py-8 text-slate-500 text-sm">Memuat data peserta...</div>
+                <div id="admin-empty" class="hidden text-center py-8 text-slate-500 text-sm">Belum ada peserta yang mengumpulkan jawaban.</div>
+                <div id="admin-list" class="space-y-3"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-brandBlue-800 text-blue-200 text-center py-4 text-xs mt-auto">
+        &copy; 2026 PT GENJIRO IND
+    </footer>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let unsubscribeResults = null;
+
+        async function initCloud() {
+            const statusText = document.getElementById('admin-status-text');
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    if (statusText) statusText.textContent = 'Mode offline (server database belum aktif)';
+                    return;
+                }
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                if (statusText) statusText.textContent = 'Terhubung ke server • Data real-time';
+                listenAdminResults();
+            } catch (err) {
+                console.error("Cloud init error:", err);
+                if (statusText) statusText.textContent = 'Gagal terhubung ke server';
+            }
+        }
+
+        window.refreshAdminResults = async function() {
+            const loading = document.getElementById('admin-loading');
+            const statusText = document.getElementById('admin-status-text');
+            if (!db || !currentUser) {
+                if (statusText) statusText.textContent = 'Tidak terhubung ke server';
+                return;
+            }
+            if (loading) loading.classList.remove('hidden');
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'psikotest_results');
+                const snapshot = await getDocs(colRef);
+                const items = [];
+                snapshot.forEach(docSnap => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                renderAdminList(items);
+                if (statusText) statusText.textContent = `Terakhir diperbarui: ${new Date().toLocaleTimeString('id-ID')}`;
+            } catch (err) {
+                console.error("Refresh error:", err);
+                if (statusText) statusText.textContent = 'Gagal memuat ulang data';
+            }
+        };
+
+        function listenAdminResults() {
+            if (!db || !currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'psikotest_results');
+            if (unsubscribeResults) unsubscribeResults();
+            unsubscribeResults = onSnapshot(colRef, (snapshot) => {
+                const items = [];
+                snapshot.forEach(docSnap => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                renderAdminList(items);
+            }, (err) => {
+                console.error("Snapshot error:", err);
+            });
+        }
+
+        function renderAdminList(items) {
+            const loading = document.getElementById('admin-loading');
+            const empty = document.getElementById('admin-empty');
+            const list = document.getElementById('admin-list');
+            if (!loading || !empty || !list) return;
+
+            loading.classList.add('hidden');
+            if (items.length === 0) {
+                empty.classList.remove('hidden');
+                list.innerHTML = '';
+                return;
+            }
+            empty.classList.add('hidden');
+            list.innerHTML = '';
+
+            items.forEach(item => {
+                const dateStr = item.timestamp ? new Date(item.timestamp).toLocaleString('id-ID') : '-';
+                const detailsHtml = (item.details || []).map(d => `
+                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-mono ${d.isCorrect ? 'bg-green-100 text-green-800' : (d.userAns === '-' ? 'bg-slate-200 text-slate-600' : 'bg-red-100 text-red-800')}">
+                        ${d.no}. ${d.userAns}${d.isCorrect ? '✓' : '✗(' + d.key + ')'}
+                    </span>
+                `).join(' ');
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-2';
+                card.innerHTML = `
+                    <div class="flex flex-wrap justify-between items-start gap-2">
+                        <div>
+                            <h4 class="font-bold text-brandBlue-700 text-base">${item.name || 'Tanpa Nama'}</h4>
+                            <p class="text-xs text-slate-500">${dateStr} • Waktu: ${item.timeUsed || '-'}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs font-bold bg-green-100 text-green-700 px-2.5 py-1 rounded-full">Benar: ${item.correct}</span>
+                            <span class="text-xs font-bold bg-red-100 text-red-700 px-2.5 py-1 rounded-full">Salah: ${item.wrong}</span>
+                            <span class="text-sm font-extrabold bg-brandOrange-500 text-white px-3 py-1 rounded-full">${item.score}%</span>
+                        </div>
+                    </div>
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-1.5">
+                        ${detailsHtml}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        window.openAdminModal = function() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        };
+
+        window.closeAdminModal = function() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        };
+
+        window.saveResultToCloud = async function(data) {
+            const badge = document.getElementById('save-status-badge');
+            if (!db || !currentUser) {
+                if (badge) {
+                    badge.textContent = '⚠️ Mode offline: Hasil tidak tersimpan ke server';
+                    badge.className = 'mt-4 text-xs font-semibold text-amber-200 bg-amber-900/40 inline-block px-3 py-1 rounded-full';
+                }
+                return;
+            }
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'psikotest_results');
+                await addDoc(colRef, data);
+                if (badge) {
+                    badge.textContent = '✅ Hasil otomatis tersimpan ke Rekap Admin';
+                    badge.className = 'mt-4 text-xs font-semibold text-green-100 bg-green-600/40 inline-block px-3 py-1 rounded-full';
+                }
+            } catch (err) {
+                console.error("Save error:", err);
+                if (badge) {
+                    badge.textContent = '❌ Gagal menyimpan ke server';
+                    badge.className = 'mt-4 text-xs font-semibold text-red-100 bg-red-600/40 inline-block px-3 py-1 rounded-full';
+                }
+            }
+        };
+
+        initCloud();
+    </script>
+
+    <script>
+        const questions = [
+            // Bagian 1: Verbal
+            { category: "Tes Kemampuan Verbal • Sinonim", q: "INSOMNIA = ...", options: ["Tidak bisa tidur", "Cemas berlebihan", "Mudah lelah", "Sulit bernapas"], answer: 0 },
+            { category: "Tes Kemampuan Verbal • Sinonim", q: "PROMINEN = ...", options: ["Setuju", "Pelopor", "Biasa", "Terkemuka"], answer: 3 },
+            { category: "Tes Kemampuan Verbal • Sinonim", q: "KONVENSI = ...", options: ["Kebijakan", "Kesepakatan", "Kesimpulan", "Keputusan"], answer: 1 },
+            { category: "Tes Kemampuan Verbal • Sinonim", q: "SUMBANG = ...", options: ["Laras", "Imbang", "Kokoh", "Tidak selaras"], answer: 3 },
+            { category: "Tes Kemampuan Verbal • Antonim", q: "PAKAR >< ...", options: ["Awam", "Cendekia", "Mahir", "Spesialis"], answer: 0 },
+            { category: "Tes Kemampuan Verbal • Antonim", q: "DINAMIS >< ...", options: ["Pasif", "Statis", "Apatis", "Pragmatis"], answer: 1 },
+            { category: "Tes Kemampuan Verbal • Antonim", q: "NOMADIK >< ...", options: ["Menetap", "Anomali", "Tak teratur", "Mapan"], answer: 0 },
+            { category: "Tes Kemampuan Verbal • Analogi", q: "PONTIANAK : KALIMANTAN BARAT = ...", options: ["Cirebon : Jawa Barat", "Banyuwangi : Jawa Timur", "Kendari : Sulawesi Tenggara", "Banjarmasin : Kalimantan Timur"], answer: 2 },
+            { category: "Tes Kemampuan Verbal • Analogi", q: "PETIR : GURUH = CAHAYA : ...", options: ["Kilat", "Lampu", "Matahari", "Panas"], answer: 3 },
+            { category: "Tes Kemampuan Verbal • Analogi", q: "HANGGAR : PESAWAT = ...", options: ["Rel : Kereta Api", "Terminal : Bus", "Garasi : Mobil", "Jalan raya : Truk"], answer: 2 },
+            // Bagian 2: Numerik
+            { category: "Tes Kemampuan Numerik • Deret Angka", q: "2, 4, 8, 16, 32, ...", options: ["48", "54", "64", "72"], answer: 2 },
+            { category: "Tes Kemampuan Numerik • Deret Angka", q: "26, 23, 30, 27, 34, 31, ...", options: ["36", "38", "39", "40"], answer: 1 },
+            { category: "Tes Kemampuan Numerik • Deret Angka", q: "1, 3, 6, 10, 15, ...", options: ["18", "20", "21", "24"], answer: 2 },
+            { category: "Tes Kemampuan Numerik • Deret Angka", q: "100, 95, 85, 70, 50, ...", options: ["20", "25", "30", "35"], answer: 1 },
+            { category: "Tes Kemampuan Numerik • Deret Angka", q: "4, 4, 8, 24, 96, ...", options: ["192", "288", "384", "480"], answer: 3 },
+            { category: "Tes Kemampuan Numerik • Aritmatika", q: "(125 + 75)² = ...", options: ["40.000", "10.000", "20.000", "25.000"], answer: 0 },
+            { category: "Tes Kemampuan Numerik • Soal Cerita", q: "Doni memiliki dana Rp4.500.000. Ia membeli kamera seharga Rp2.500.000 dengan diskon 20%, lalu mengeluarkan Rp1.500.000 untuk keperluan lain. Berapa sisa uang Doni?", options: ["Rp1.000.000", "Rp1.200.000", "Rp1.300.000", "Rp1.400.000"], answer: 0 },
+            { category: "Tes Kemampuan Numerik • Soal Cerita", q: "Untuk membangun 1 unit rumah dibutuhkan waktu 36 hari dengan 12 pekerja. Berapa hari waktu yang dibutuhkan jika menggunakan 24 pekerja?", options: ["14 hari", "15 hari", "18 hari", "20 hari"], answer: 2 },
+            { category: "Tes Kemampuan Numerik • Soal Cerita", q: "Pak Doni menjual sepatu seharga Rp250.000 dan memperoleh laba 25% dari harga beli. Berapa harga beli sepatu tersebut?", options: ["Rp185.000", "Rp200.000", "Rp215.000", "Rp225.000"], answer: 1 },
+            { category: "Tes Kemampuan Numerik • Soal Cerita", q: "Sebuah mobil menempuh jarak 240 km dalam waktu 3 jam. Berapa kecepatan rata-rata mobil tersebut?", options: ["60 km/jam", "70 km/jam", "80 km/jam", "90 km/jam"], answer: 2 },
+            // Bagian 3: Logika
+            { category: "Tes Logika Penalaran • Silogisme", q: "Semua dokter mempelajari ilmu kesehatan. Rina adalah seorang dokter.", options: ["Rina tidak mempelajari ilmu kesehatan.", "Rina mempelajari ilmu kesehatan.", "Sebagian dokter bukan Rina.", "Ilmu kesehatan hanya dipelajari dokter."], answer: 1 },
+            { category: "Tes Logika Penalaran • Silogisme", q: "Semua mamalia menyusui anaknya. Paus adalah mamalia.", options: ["Paus tidak menyusui anaknya.", "Sebagian paus menyusui anaknya.", "Paus menyusui anaknya.", "Paus hidup di air."], answer: 2 },
+            { category: "Tes Logika Penalaran • Silogisme", q: "Jika hari hujan, maka jalanan basah. Hari ini jalanan tidak basah.", options: ["Hari ini hujan gerimis.", "Hari ini tidak hujan.", "Jalanan baru saja dikeringkan.", "Tidak dapat ditarik kesimpulan."], answer: 1 },
+            { category: "Tes Logika Penalaran • Silogisme", q: "Semua karyawan perusahaan wajib memakai seragam. Sebagian karyawan perusahaan adalah staf pemasaran.", options: ["Semua staf pemasaran tidak memakai seragam.", "Sebagian staf pemasaran tidak memakai seragam.", "Semua staf pemasaran wajib memakai seragam.", "Hanya staf pemasaran yang memakai seragam."], answer: 2 },
+            { category: "Tes Logika Penalaran • Silogisme", q: "Tidak ada pemalas yang sukses. Semua orang yang rajin tidak malas.", options: ["Semua orang yang rajin pasti sukses.", "Sebagian pemalas sukses.", "Orang yang sukses bukanlah pemalas.", "Tidak ada hubungan antara rajin dan sukses."], answer: 2 },
+            { category: "Tes Logika Penalaran • Pengelompokan Kata", q: "Manakah kata yang tidak termasuk dalam kelompoknya?", options: ["Ayam", "Itik", "Angsa", "Kambing"], answer: 3 },
+            { category: "Tes Logika Penalaran • Pengelompokan Kata", q: "Manakah kata yang tidak termasuk dalam kelompoknya?", options: ["Meja", "Kursi", "Piring", "Lemari"], answer: 2 },
+            { category: "Tes Logika Penalaran • Logika Analitik", q: "Andi lebih tinggi dari Budi. Cici lebih pendek dari Budi. Dedi lebih tinggi dari Andi. Siapakah yang paling pendek?", options: ["Andi", "Budi", "Cici", "Dedi"], answer: 2 },
+            { category: "Tes Logika Penalaran • Logika Analitik", q: "Dalam antrean tiket, Sari berada di urutan ke-4 dari depan dan ke-6 dari belakang. Berapa jumlah total orang dalam antrean tersebut?", options: ["8 orang", "9 orang", "10 orang", "11 orang"], answer: 1 },
+            { category: "Tes Logika Penalaran • Logika Analitik", q: "Jika A = 1, B = 2, C = 3, dan seterusnya, maka kata \"JAYA\" bernilai ...", options: ["10 - 1 - 25 - 1", "10 - 1 - 24 - 1", "9 - 1 - 25 - 1", "11 - 1 - 25 - 1"], answer: 0 }
+        ];
+
+        const TOTAL_TIME = 30 * 60; // 30 minutes in seconds
+        let timeLeft = TOTAL_TIME;
+        let timerInterval = null;
+        let currentIndex = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let participantName = '';
+        let latestReportText = '';
+
+        const optionLetters = ['A', 'B', 'C', 'D'];
+
+        function startQuiz() {
+            const nameInput = document.getElementById('participant-name');
+            const nameError = document.getElementById('name-error');
+            if (!nameInput.value.trim()) {
+                nameError.classList.remove('hidden');
+                nameInput.focus();
+                return;
+            }
+            nameError.classList.add('hidden');
+            participantName = nameInput.value.trim();
+
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('timer-container').classList.remove('hidden');
+            timeLeft = TOTAL_TIME;
+            userAnswers.fill(null);
+            currentIndex = 0;
+            renderGrid();
+            renderQuestion();
+            startTimer();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const display = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            const el = document.getElementById('timer-display');
+            el.textContent = display;
+            if (timeLeft <= 300) {
+                el.classList.remove('text-brandOrange-400');
+                el.classList.add('text-red-400');
+            } else {
+                el.classList.remove('text-red-400');
+                el.classList.add('text-brandOrange-400');
+            }
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById('question-category').textContent = q.category;
+            document.getElementById('question-counter').textContent = `Soal ${currentIndex + 1} / ${questions.length}`;
+            document.getElementById('question-number').textContent = currentIndex + 1;
+            document.getElementById('question-text').textContent = q.q;
+            document.getElementById('progress-bar').style.width = `${((currentIndex + 1) / questions.length) * 100}%`;
+
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const isSelected = userAnswers[currentIndex] === idx;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectOption(idx);
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-center space-x-3 ${
+                    isSelected
+                        ? 'border-brandOrange-500 bg-orange-50 text-brandBlue-900 shadow-sm'
+                        : 'border-slate-200 hover:border-brandBlue-500 hover:bg-blue-50/50 text-slate-700'
+                }`;
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-8 h-8 rounded-lg font-bold text-sm flex items-center justify-center transition ${
+                        isSelected
+                            ? 'bg-brandOrange-500 text-white'
+                            : 'bg-blue-100 text-brandBlue-700'
+                    }">${optionLetters[idx]}</span>
+                    <span class="font-medium text-sm sm:text-base">${opt}</span>
+                `;
+                container.appendChild(btn);
+            });
+
+            // Navigation button visibility
+            document.getElementById('prev-btn').disabled = currentIndex === 0;
+            if (currentIndex === questions.length - 1) {
+                document.getElementById('next-btn').classList.add('hidden');
+                document.getElementById('finish-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+                document.getElementById('finish-btn').classList.add('hidden');
+            }
+
+            updateGridHighlight();
+        }
+
+        function selectOption(idx) {
+            userAnswers[currentIndex] = idx;
+            renderQuestion();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < questions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function goToQuestion(idx) {
+            currentIndex = idx;
+            renderQuestion();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => goToQuestion(idx);
+                btn.className = 'w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition border';
+                grid.appendChild(btn);
+            });
+            updateGridHighlight();
+        }
+
+        function updateGridHighlight() {
+            const grid = document.getElementById('question-grid');
+            if (!grid) return;
+            let answered = 0;
+            questions.forEach((_, idx) => {
+                const btn = document.getElementById(`grid-btn-${idx}`);
+                if (!btn) return;
+                const isCurrent = idx === currentIndex;
+                const isAnswered = userAnswers[idx] !== null;
+                if (isAnswered) answered++;
+
+                if (isAnswered) {
+                    btn.className = `w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition bg-brandBlue-600 text-white ${
+                        isCurrent ? 'ring-2 ring-offset-1 ring-brandOrange-500 border-brandOrange-500' : 'border-brandBlue-600 hover:bg-brandBlue-700'
+                    }`;
+                } else {
+                    btn.className = `w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition bg-slate-100 text-slate-600 ${
+                        isCurrent ? 'border-2 border-brandOrange-500 text-brandOrange-600 bg-orange-50' : 'border border-slate-200 hover:border-brandBlue-400'
+                    }`;
+                }
+            });
+            const countEl = document.getElementById('answered-count');
+            if (countEl) countEl.textContent = `${answered}/${questions.length}`;
+        }
+        function renderGrid() {
+            const grid = document.getElementById('question-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            questions.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.id = `grid-btn-${idx}`;
+                btn.textContent = idx + 1;
+                btn.onclick = () => goToQuestion(idx);
+                btn.className = 'w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition border';
+                grid.appendChild(btn);
+            });
+            updateGridHighlight();
+        }
+
+        function updateGridHighlight() {
+            const grid = document.getElementById('question-grid');
+            if (!grid) return;
+            let answered = 0;
+            questions.forEach((_, idx) => {
+                const btn = document.getElementById(`grid-btn-${idx}`);
+                if (!btn) return;
+                const isCurrent = idx === currentIndex;
+                const isAnswered = userAnswers[idx] !== null;
+                if (isAnswered) answered++;
+
+                if (isAnswered) {
+                    btn.className = `w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition bg-brandBlue-600 text-white ${
+                        isCurrent ? 'ring-2 ring-offset-1 ring-brandOrange-500 border-brandOrange-500' : 'border-brandBlue-600 hover:bg-brandBlue-700'
+                    }`;
+                } else {
+                    btn.className = `w-full aspect-square rounded-lg font-bold text-xs flex items-center justify-center transition bg-slate-100 text-slate-600 ${
+                        isCurrent ? 'border-2 border-brandOrange-500 text-brandOrange-600 bg-orange-50' : 'border border-slate-200 hover:border-brandBlue-400'
+                    }`;
+                }
+            });
+            const countEl = document.getElementById('answered-count');
+            if (countEl) countEl.textContent = `${answered}/${questions.length}`;
+        }
+
+        function openConfirmModal() {
+            const unanswered = userAnswers.filter(a => a === null).length;
+            const msg = unanswered > 0
+                ? `Masih ada ${unanswered} soal yang belum dijawab. Apakah Anda yakin ingin mengakhiri ujian?`
+                : 'Semua soal telah terjawab. Apakah Anda yakin ingin mengumpulkan jawaban sekarang?';
+            document.getElementById('confirm-message').textContent = msg;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+        }
+
+        function finishQuiz() {
+            closeConfirmModal();
+            clearInterval(timerInterval);
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('timer-container').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+
+            const timeUsedSec = TOTAL_TIME - timeLeft;
+            const usedMin = Math.floor(timeUsedSec / 60);
+            const usedSec = timeUsedSec % 60;
+            const timeFormatted = `${String(usedMin).padStart(2, '0')}:${String(usedSec).padStart(2, '0')}`;
+            document.getElementById('time-used').textContent = timeFormatted;
+            document.getElementById('result-participant-name').textContent = `Peserta: ${participantName}`;
+
+            let correct = 0;
+            let reportDetails = '';
+            const detailsArray = [];
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+                if (isCorrect) correct++;
+
+                const ansLetter = userAns !== null ? optionLetters[userAns] : '-';
+                const correctLetter = optionLetters[q.answer];
+                const statusIcon = isCorrect ? '✅' : (userAns === null ? '⬜' : '❌');
+                reportDetails += `${idx + 1}. ${statusIcon} Jawab: ${ansLetter} (Kunci: ${correctLetter})\n`;
+                detailsArray.push({ no: idx + 1, userAns: ansLetter, key: correctLetter, isCorrect });
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl border ${isCorrect ? 'border-green-200 bg-green-50/40' : 'border-red-200 bg-red-50/40'}`;
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2 mb-2">
+                        <p class="font-semibold text-slate-800 text-sm sm:text-base"><span class="text-brandBlue-700 font-bold mr-1">${idx + 1}.</span> ${q.q}</p>
+                        <span class="flex-shrink-0 text-xs font-bold px-2.5 py-0.5 rounded-full ${isCorrect ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}">
+                            ${isCorrect ? 'Benar' : (userAns === null ? 'Kosong' : 'Salah')}
+                        </span>
+                    </div>
+                    <div class="text-xs sm:text-sm space-y-1 text-slate-600 pl-5">
+                        <p>Jawaban Anda: <strong class="${isCorrect ? 'text-green-700' : 'text-red-600'}">${userAns !== null ? `${optionLetters[userAns]}. ${q.options[userAns]}` : 'Tidak dijawab'}</strong></p>
+                        ${!isCorrect ? `<p>Jawaban Benar: <strong class="text-green-700">${optionLetters[q.answer]}. ${q.options[q.answer]}</strong></p>` : ''}
+                    </div>
+                `;
+                reviewContainer.appendChild(card);
+            });
+
+            const pct = Math.round((correct / questions.length) * 100);
+            document.getElementById('score-percentage').textContent = `${pct}%`;
+            document.getElementById('correct-count').textContent = correct;
+            document.getElementById('wrong-count').textContent = questions.length - correct;
+
+            latestReportText = `*HASIL PSIKOTEST PT GENJIRO IND*\n` +
+                `Nama: ${participantName}\n` +
+                `Skor: ${pct}%\n` +
+                `Benar: ${correct} | Salah/Kosong: ${questions.length - correct}\n` +
+                `Waktu: ${timeFormatted}\n\n` +
+                `*Detail Jawaban:*\n${reportDetails}`;
+
+            if (typeof window.saveResultToCloud === 'function') {
+                window.saveResultToCloud({
+                    name: participantName,
+                    score: pct,
+                    correct: correct,
+                    wrong: questions.length - correct,
+                    timeUsed: timeFormatted,
+                    details: detailsArray,
+                    timestamp: Date.now()
+                });
+            }
+        }
+
+        function copyResult() {
+            const textarea = document.createElement('textarea');
+            textarea.value = latestReportText;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+
+            const btnText = document.getElementById('copy-btn-text');
+            btnText.textContent = 'Laporan Tersalin!';
+            setTimeout(() => {
+                btnText.textContent = 'Salin Laporan Hasil';
+            }, 2000);
+        }
+
+        function restartQuiz() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
